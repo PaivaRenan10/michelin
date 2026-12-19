@@ -1,0 +1,407 @@
+[
+  {
+    "en": "Huang Chi Lu Rou Fan",
+    "zh": "黃記魯肉飯",
+    "district": "Zhongshan",
+    "address": {
+      "en": "No. 28, Lane 183, Section 2, Zhongshan North Rd, Zhongshan District, Taipei City, 104",
+      "zh": "104台北市中山區中山北路二段183巷28號"
+    },
+    "road": "中山北路二段",
+    "note": {
+      "en": "Famous lu rou fan (tender, gelatinous braised pork over rice) and traditional Taiwanese stews.",
+      "zh": "遠近馳名的滷肉飯,滷得軟嫩、膠質豐富,另有傳統台式滷菜。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Open Smile",
+    "zh": "開囍滷肉專賣店",
+    "district": "Xinyi",
+    "address": {
+      "en": "No. 441, Zhuangjing Rd, Xinyi District, Taipei City, 110",
+      "zh": "110台北市信義區莊敬路441號"
+    },
+    "road": "莊敬路",
+    "note": {
+      "en": "Modern, refined lu rou fan with collagen-rich pork, a fragrant sauce and braised pork ribs.",
+      "zh": "精緻現代的滷肉飯,豬肉膠質豐富、醬汁香氣十足,另有燉煮排骨。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Hsiung Chi Scallion Pancake",
+    "zh": "雄記蔥抓餅",
+    "district": "Zhongzheng",
+    "address": {
+      "en": "No. 2, Lane 108, Section 4, Roosevelt Rd, Zhongzheng District, Taipei City, 100",
+      "zh": "100台北市中正區羅斯福路四段108巷2號"
+    },
+    "road": "羅斯福路四段",
+    "note": {
+      "en": "Flaky, crispy griddled scallion pancakes with egg, cheese and fresh basil.",
+      "zh": "現煎酥脆、層次分明的蔥抓餅,可加蛋、起司與新鮮九層塔。"
+    },
+    "market": {
+      "zh": "公館夜市",
+      "en": "Gongguan Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Soft Power (Zhongshan)",
+    "zh": "軟食力(中山)",
+    "district": "Zhongshan",
+    "address": {
+      "en": "No. 21, Alley 30, Lane 135, Section 2, Minquan East Rd, Zhongshan District, Taipei City, 104",
+      "zh": "104台北市中山區民權東路二段135巷30弄21號"
+    },
+    "road": "民權東路二段",
+    "note": {
+      "en": "Modern artisanal Taiwanese breakfast, known for dan bing (crispy egg crepes) with regional fillings.",
+      "zh": "手作現代台式早餐,以酥脆蛋餅搭配各地特色內餡聞名。"
+    },
+    "market": null,
+    "ig": "softpower.tw",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Halal Chinese Beef Noodles (Da'an)",
+    "zh": "清真中國牛肉麵館(大安)",
+    "district": "Da'an",
+    "address": {
+      "en": "No. 1, Alley 7, Lane 137, Yanji St, Da'an District, Taipei City, 106",
+      "zh": "106台北市大安區延吉街137巷7弄1號"
+    },
+    "road": "延吉街",
+    "note": {
+      "en": "Over 60 years of tradition: handmade noodles with halal beef, in a clear broth or an aromatic braise.",
+      "zh": "傳承逾60年的手工麵條搭配清真牛肉,可選清燉清湯或紅燒濃郁湯頭。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Mochi Baby",
+    "zh": "麻糬寶寶",
+    "district": "Songshan",
+    "address": {
+      "en": "Opposite No. 113, Raohe St, Songshan District, Taipei City, 105",
+      "zh": "105台北市松山區饒河街113號對面"
+    },
+    "road": "饒河街",
+    "note": {
+      "en": "Traditional handmade mochi made to order, incredibly soft, dusted with freshly ground peanuts and sugar.",
+      "zh": "現做傳統手工麻糬,口感極軟,撒上現磨花生粉與砂糖。"
+    },
+    "market": {
+      "zh": "饒河街觀光夜市",
+      "en": "Raohe Street Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Muji Beef Noodles",
+    "zh": "牟記牛肉麵",
+    "district": "Xinyi",
+    "address": {
+      "en": "No. 239, Wuxing St, Xinyi District, Taipei City, 110",
+      "zh": "110台北市信義區五興街239號"
+    },
+    "road": "五興街",
+    "note": {
+      "en": "Noodle soup with generous, tender cuts of beef in a broth slow-cooked with bones and spices.",
+      "zh": "大塊軟嫩牛肉搭配以骨頭與香料慢火熬煮的香濃湯頭。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Yi Jia Zi",
+    "zh": "一甲子餐飲",
+    "district": "Wanhua",
+    "address": {
+      "en": "No. 79, Kangding Rd, Wanhua District, Taipei City, 108",
+      "zh": "108台北市萬華區康定路79號"
+    },
+    "road": "康定路",
+    "note": {
+      "en": "Classic kong rou fan (juicy, slow-braised pork belly), handmade stuffed guabao and a comforting fish soup.",
+      "zh": "經典焢肉飯(慢火滷製的多汁五花肉)、手作割包與暖心魚湯。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Mai Mien Yen Tsai",
+    "zh": "賣麵炎仔",
+    "district": "Datong",
+    "address": {
+      "en": "No. 106, Anxi St, Datong District, Taipei City, 103",
+      "zh": "103台北市大同區安西街106號"
+    },
+    "road": "安西街",
+    "note": {
+      "en": "Historic institution of 80+ years serving traditional qiezai noodles in rich broth with crispy fried pork (hong shao rou).",
+      "zh": "超過80年的老字號,供應傳統切仔麵,搭配濃郁湯頭與酥炸紅燒肉。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Wang's Broth",
+    "zh": "小王煮瓜",
+    "district": "Wanhua",
+    "address": {
+      "en": "Stall 153, No. 17-4, Huaxi St, Wanhua District, Taipei City, 108",
+      "zh": "108台北市萬華區華西街17-4號153攤"
+    },
+    "road": "華西街",
+    "note": {
+      "en": "Renowned for its \"black gold\" lu rou fan with a dark, caramelized sauce, plus an aromatic pork soup with pickled bitter melon.",
+      "zh": "以醬色深濃、帶焦糖香的「黑金」滷肉飯聞名,另有搭配醃苦瓜的香濃豬肉湯。"
+    },
+    "market": {
+      "zh": "華西街夜市",
+      "en": "Huaxi Street Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Unnamed Clay Oven Roll",
+    "zh": "無名推車燒餅",
+    "district": "Zhongzheng",
+    "address": {
+      "en": "Stall 72, Alley 315, Lane 307, Section 2, Zhonghua Rd, Zhongzheng District, Taipei City, 100",
+      "zh": "100台北市中正區中華路二段307巷315弄72攤"
+    },
+    "road": "中華路二段",
+    "note": {
+      "en": "Shaobing flatbreads baked to order in a cylindrical clay oven: scallion, salted pork and sugar versions.",
+      "zh": "現烤燒餅,以圓筒陶爐烘烤,口味有蔥花、鹹豬肉與砂糖。"
+    },
+    "market": {
+      "zh": "南機場夜市",
+      "en": "Nanjichang Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Yuan Fang Guabao",
+    "zh": "源芳刈包",
+    "district": "Wanhua",
+    "address": {
+      "en": "No. 17-2, Huaxi St, Wanhua District, Taipei City, 108",
+      "zh": "108台北市萬華區華西街17-2號"
+    },
+    "road": "華西街",
+    "note": {
+      "en": "Traditional guabao (the \"Taiwanese hamburger\"): soft steamed bun with tender pork belly, pickled mustard greens, cilantro and ground peanuts.",
+      "zh": "傳統刈包(「台式漢堡」):鬆軟蒸饅頭夾入軟嫩五花肉、酸菜、香菜與花生粉。"
+    },
+    "market": {
+      "zh": "華西街夜市",
+      "en": "Huaxi Street Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Wu Wang Tsai Chi",
+    "zh": "吾旺再季",
+    "district": "Zhongzheng",
+    "address": {
+      "en": "No. 29, Lane 313, Section 2, Zhonghua Rd, Zhongzheng District, Taipei City, 100",
+      "zh": "100台北市中正區中華路二段313巷29號"
+    },
+    "road": "中華路二段",
+    "note": {
+      "en": "Traditional hand-rolled popiah filled with crunchy bean sprouts, braised tofu, radish and peanut powder.",
+      "zh": "現場手捲傳統潤餅,內餡有脆口豆芽、滷豆腐、蘿蔔與花生粉。"
+    },
+    "market": {
+      "zh": "南機場夜市",
+      "en": "Nanjichang Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Lao Shan Dong Homemade Noodles",
+    "zh": "老山東牛肉家常麵店",
+    "district": "Wanhua",
+    "address": {
+      "en": "B1-15, No. 70, Xining South Rd, Wanhua District, Taipei City, 108",
+      "zh": "108台北市萬華區西寧南路70號B1-15(萬年大樓地下一樓)"
+    },
+    "road": "西寧南路",
+    "note": {
+      "en": "Wide hand-cut homemade noodles with thick slices of beef in an aromatic broth, in the basement of the Wan Nian Building.",
+      "zh": "手切寬麵搭配厚切牛肉與香濃湯頭,位於萬年大樓地下室。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Su Lai Chuan",
+    "zh": "蘇來傳 / 原汁排骨湯",
+    "district": "Wanhua",
+    "address": {
+      "en": "No. 4, Lane 176, Section 3, Heping West Rd, Wanhua District, Taipei City, 108",
+      "zh": "108台北市萬華區和平西路三段176巷4號"
+    },
+    "road": "和平西路三段",
+    "note": {
+      "en": "Classic pork rib soup with daikon in a clear, naturally sweet broth, served with cabbage fried rice.",
+      "zh": "經典排骨湯搭配白蘿蔔,湯頭清甜,附高麗菜炒飯。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Da-Qiao-Tou Tube Rice Pudding",
+    "zh": "大橋頭老牌筒仔米糕",
+    "district": "Datong",
+    "address": {
+      "en": "No. 41, Section 3, Yanping North Rd, Datong District, Taipei City, 103",
+      "zh": "103台北市大同區延平北路三段41號"
+    },
+    "road": "延平北路三段",
+    "note": {
+      "en": "Glutinous rice steamed in cylindrical tubes with pork and mushrooms, served with a homemade sweet-and-sour sauce.",
+      "zh": "糯米裝入筒狀容器蒸熟,配上豬肉與香菇,淋上自製酸甜醬汁。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Chung Chia Sheng Jian Bao",
+    "zh": "鍾家原上海生煎包",
+    "district": "Shilin",
+    "address": {
+      "en": "No. 38, Xiaodong St, Shilin District, Taipei City, 111",
+      "zh": "111台北市士林區小東路38號"
+    },
+    "road": "小東路",
+    "note": {
+      "en": "Steamed-then-pan-fried buns with a crispy base, filled with juicy pork or seasoned cabbage.",
+      "zh": "先蒸後煎、底部酥脆的包子,餡料有多汁豬肉或調味高麗菜。"
+    },
+    "market": {
+      "zh": "士林夜市",
+      "en": "Shilin Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Yuan Huan Pien Oyster Egg Omelette",
+    "zh": "圓環邊蚵仔煎",
+    "district": "Datong",
+    "address": {
+      "en": "No. 46, Ningxia Rd, Datong District, Taipei City, 103",
+      "zh": "103台北市大同區寧夏路46號"
+    },
+    "road": "寧夏路",
+    "note": {
+      "en": "Signature omelette with fresh Tainan oysters, farm eggs, spinach leaves and a house-made sweet-and-sour red sauce.",
+      "zh": "招牌蚵仔煎,使用新鮮台南鮮蚵、土雞蛋、青菜葉與自製酸甜紅醬。"
+    },
+    "market": {
+      "zh": "寧夏夜市",
+      "en": "Ningxia Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Kou Gyu Rou",
+    "zh": "江牛樓",
+    "district": "Datong",
+    "address": {
+      "en": "No. 6, Minle St, Datong District, Taipei City, 103",
+      "zh": "103台北市大同區民樂街6號"
+    },
+    "road": "民樂街",
+    "note": {
+      "en": "Beef noodles created by a Japanese chef, combining artisan ramen technique, premium cuts of beef and a concentrated bone broth.",
+      "zh": "由日籍主廚創立的牛肉麵,結合手工拉麵技術、上等牛肉與濃縮骨湯。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Shih Chia Big Rice Ball",
+    "zh": "施家鮮肉湯圓",
+    "district": "Datong",
+    "address": {
+      "en": "No. 58, Section 3, Yanping North Rd, Datong District, Taipei City, 103",
+      "zh": "103台北市大同區延平北路三段58號"
+    },
+    "road": "延平北路三段",
+    "note": {
+      "en": "Large glutinous rice balls stuffed with juicy, savory minced pork, served in broth with scallion and celery.",
+      "zh": "大顆糯米湯圓包入多汁鹹香的豬絞肉,盛於湯中並佐蔥花與芹菜。"
+    },
+    "market": null,
+    "ig": "",
+    "lat": null,
+    "lng": null
+  },
+  {
+    "en": "Good Friend Cold Noodles",
+    "zh": "好朋友涼麵",
+    "district": "Shilin",
+    "address": {
+      "en": "No. 31, Danan Rd, Shilin District, Taipei City, 111",
+      "zh": "111台北市士林區大南路31號"
+    },
+    "road": "大南路",
+    "note": {
+      "en": "Cold noodles with thick sesame sauce, pounded fresh garlic, sliced cucumber and a spicy kick, served with miso soup and egg.",
+      "zh": "涼麵淋上濃稠芝麻醬、現搗蒜泥與黃瓜絲,帶點辣味,附味噌湯與蛋。"
+    },
+    "market": {
+      "zh": "士林夜市",
+      "en": "Shilin Night Market"
+    },
+    "ig": "",
+    "lat": null,
+    "lng": null
+  }
+]
