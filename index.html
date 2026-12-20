@@ -47,11 +47,6 @@
   /* ---------- layout ---------- */
   main{flex:1;min-height:0;display:grid;grid-template-columns:430px 1fr}
   aside{display:flex;flex-direction:column;min-height:0;border-right:var(--line)}
-  .geo{margin:10px 14px;font-family:'Space Mono','Noto Sans TC',monospace;font-size:12px;border:2px dashed #fff;padding:6px 8px}
-  .geo[hidden]{display:none}
-  .geo .bar{height:6px;background:rgba(255,255,255,.3);margin-top:6px}
-  .geo .bar i{display:block;height:100%;background:#fff;width:0}
-  .geo button{margin-top:6px;background:#fff;color:var(--red);border:0;font-weight:900;padding:4px 10px}
 
   #list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;min-height:0}
   #list li{border-bottom:1px dashed rgba(255,255,255,.55)}
@@ -65,8 +60,8 @@
   }
   .item[aria-current="true"] .num{background:var(--red);color:#fff;border-color:var(--red)}
   .who{flex:1;min-width:0}
-  .who b{display:block;font-size:16px;font-weight:900;line-height:1.25}
-  .who small{display:block;opacity:.8;font-size:12px;margin-top:2px}
+  .who > b{display:block;font-size:16px;font-weight:900;line-height:1.25}
+  .who > small{display:block;opacity:.8;font-size:12px;margin-top:2px}
   .mrt{flex:none;max-width:42%;text-align:right;font-family:'Space Mono','Noto Sans TC',monospace;font-size:12px;line-height:1.35}
   .mrt strong{display:block;font-family:'Noto Sans TC',sans-serif;font-size:15px;font-weight:900}
   .mrt .lab{display:block;opacity:.8;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
@@ -83,6 +78,20 @@
   }
   .btn.alt{background:#fff;color:var(--red)}
   .adm{margin-top:8px;font-size:11px;opacity:.7;font-family:'Space Mono',monospace;word-break:break-word}
+
+
+  .rate{display:block;margin-top:4px;font-size:13px;white-space:nowrap}
+  .rate b{font-weight:900}
+  .rate small{opacity:.8;font-size:12px}
+  .stars5{
+    display:inline-block;letter-spacing:1px;font-size:13px;line-height:1;
+    background:linear-gradient(90deg,var(--c) var(--p),color-mix(in srgb,var(--c) 28%,transparent) var(--p));
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  }
+  .item .rate{--c:#fff;color:#fff}
+  .item[aria-current="true"] .rate{--c:var(--red);color:var(--red)}
+  .btn.ghost{background:#fff;color:var(--red);border-style:dashed}
+  .foot{padding:8px 14px;border-top:2px solid #fff;font-size:11px;line-height:1.5;opacity:.9}
 
   /* ---------- map (Google My Maps embed) ---------- */
   .mapwrap{position:relative;min-height:0;min-width:0;background:#2e312f}
@@ -120,8 +129,8 @@
 
 <main>
   <aside>
-    <div class="geo" id="geo" hidden></div>
     <ul id="list"></ul>
+    <div class="foot" data-i18n="ratingNote"></div>
   </aside>
 
   <section class="mapwrap">
@@ -140,20 +149,13 @@
 
 /* =====================  SETTINGS  ===================== */
 const CONFIG = {
-  dataUrl: 'places.json',
+  dataUrl: 'places.json',  // everything is stored here: coordinates, nearest MRT, ratings, Instagram
   defaultLang: 'zh',       // 'zh' = 繁體中文, 'en' = English
   embedUrl: 'https://www.google.com/maps/d/embed?mid=114JegPJl9DWzAuJj42h1FJwWZaES7Iw&ehbc=2E312F&noprof=1',
   zoomOnSelect: 17,
   walkSpeed: 80,           // metres per minute
-  detour: 1.3,             // straight line -> walking distance factor
-  geocodeDelay: 1100,      // ms between Nominatim requests (their policy: max 1/sec)
-  defaultBBox: [24.95, 121.40, 25.25, 121.70],  // s, w, n, e  (Taipei area)
-  overpass: [
-    'https://overpass-api.de/api/interpreter',
-    'https://overpass.kumi.systems/api/interpreter'
-  ]
+  detour: 1.3              // straight line -> walking distance factor
 };
-const ADMIN = new URLSearchParams(location.search).has('admin');
 
 const DISTRICT_ZH = {
   'Zhongshan':'中山區','Xinyi':'信義區','Zhongzheng':'中正區',"Da'an":'大安區',
@@ -165,24 +167,20 @@ const I18N = {
   zh: {
     title: '平價米其林台北', tag: '精選地圖',
     nearest: '最近捷運站', walk: '步行約 {n} 分鐘',
-    gmaps: 'Google 地圖', loading: '尋找中…', locating1: '定位中…',
-    nostation: '附近無捷運站', stationFail: '暫無捷運資料',
-    stationSuffix: '站', approx: '※ 約略位置',
-    geoProgress: '正在定位餐廳 {a}/{b}…',
-    geoDone: '定位完成。確認無誤後下載 places.json 並取代原檔。', geoDownload: '下載 places.json',
+    gmaps: 'Google 地圖', igSearch: 'Instagram 搜尋', reviews: '{n} 則評論',
+    ratingNote: 'Google 地圖評分與評論數為 2026 年 12 月快照，可能已有變動。',
     err: '無法載入 places.json。<br>請確認檔案已與 index.html 放在同一個資料夾，<br>並透過網站（或本機伺服器）開啟，而不是直接雙擊檔案。',
-    empty: 'places.json 裡沒有任何地點。'
+    empty: 'places.json 裡沒有任何地點。',
+    stationSuffix: '站'
   },
   en: {
     title: 'Affordable Michelin Taipei', tag: 'The Map',
     nearest: 'Nearest MRT', walk: '~{n} min walk',
-    gmaps: 'Google Maps', loading: 'Finding…', locating1: 'Locating…',
-    nostation: 'No MRT nearby', stationFail: 'MRT data unavailable',
-    stationSuffix: ' Station', approx: '* approximate location',
-    geoProgress: 'Locating restaurants {a}/{b}…',
-    geoDone: 'Done. Check the results, then download places.json and replace the old file.', geoDownload: 'Download places.json',
+    gmaps: 'Google Maps', igSearch: 'Search Instagram', reviews: '{n} reviews',
+    ratingNote: 'Google Maps ratings and review counts are a December 2026 snapshot and may have changed.',
     err: 'Could not load places.json.<br>Make sure it sits in the same folder as index.html<br>and open the site through a web server, not by double-clicking the file.',
-    empty: 'No places found in places.json.'
+    empty: 'No places found in places.json.',
+    stationSuffix: ' Station'
   }
 };
 
@@ -191,7 +189,6 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const has = v => v !== null && v !== undefined && v !== '' && isFinite(Number(v));
 
 let lang = (() => {
@@ -203,10 +200,11 @@ let lang = (() => {
 const t = (k, v = {}) => (I18N[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n]);
 const pick = o => (o && typeof o === 'object') ? (o[lang] || o.en || o.zh || '') : (o || '');
 const catLabel = c => lang === 'zh' ? (DISTRICT_ZH[c] || c) : c;
+const fmtN = n => Number(n).toLocaleString(lang === 'zh' ? 'zh-TW' : 'en-US');
 
 /* =====================  FLOWER STRIP (Michelin-star style)  ===================== */
 (function flowers() {
-  // one petal outline: 6 rounded lobes with sharp notches, a lobe pointing up
+  // one outline: 6 rounded lobes with sharp notches, a lobe pointing up
   let pts = [];
   for (let deg = 0; deg <= 360; deg++) {
     const a = deg * Math.PI / 180;
@@ -227,7 +225,7 @@ const catLabel = c => lang === 'zh' ? (DISTRICT_ZH[c] || c) : c;
   groups.forEach((n, gi) => {
     const sz = sizes[gi % sizes.length];
     for (let j = 0; j < n; j++, k++) {
-      const s = j === 1 && n === 3 && gi % 3 === 0 ? sz + 6 : sz;       // an occasional bigger middle flower
+      const s = j === 1 && n === 3 && gi % 3 === 0 ? sz + 6 : sz;
       const solid = (gi % 5 === 3 && j === n - 1) ? ' class="solid"' : '';
       const rot = tilts[k % tilts.length];
       html += `<svg${solid} width="${s}" height="${s}" style="margin-left:${j ? 6 : gaps[gi % gaps.length]}px;transform:rotate(${rot}deg)"><use href="#fl"/></svg>`;
@@ -237,24 +235,10 @@ const catLabel = c => lang === 'zh' ? (DISTRICT_ZH[c] || c) : c;
 })();
 
 /* =====================  STATE  ===================== */
-let rawList = [];
 let places = [];
-let stations = [];
-let stationState = 'loading';   // loading | ok | fail
 let selected = null;
 
-/* =====================  DATA  ===================== */
-const geoCache = () => { try { return JSON.parse(safeGet('geo:v1') || '{}'); } catch { return {}; } };
-function saveGeo(p) {
-  const c = geoCache();
-  c[p.name.en] = { lat: p.lat, lng: p.lng, prec: p.prec, label: p.label || '' };
-  safeSet('geo:v1', JSON.stringify(c));
-}
-
 function normalize(r, i) {
-  const cached = geoCache()[r.en] || null;
-  const baked = has(r.lat) && has(r.lng);
-  const src = baked ? r : (cached || {});
   const ig = String(r.ig || '').trim()
     .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[\/?#].*$/, '');
   return {
@@ -263,175 +247,52 @@ function normalize(r, i) {
     cat: r.district || '',
     note: r.note || {},
     addr: r.address || {},
-    road: r.road || '',
     market: r.market || null,
     ig,
-    lat: has(src.lat) ? Number(src.lat) : null,
-    lng: has(src.lng) ? Number(src.lng) : null,
-    prec: src.prec || (baked ? 'poi' : ''),
-    label: src.label || r.geo_label || '',
-    near: null
+    lat: has(r.lat) ? Number(r.lat) : null,
+    lng: has(r.lng) ? Number(r.lng) : null,
+    rating: has(r.rating) ? Number(r.rating) : null,
+    reviews: has(r.reviews) ? Number(r.reviews) : null,
+    pid: r.gmaps_pid || '',
+    near: r.near || null            // { zh, en, dist }  (metres, straight line)
   };
 }
 
-/* =====================  GEOCODING (Nominatim)  ===================== */
-const VIEWBOX = '121.40,25.25,121.70,24.95';
-async function nominatim(q) {
-  const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=tw&accept-language=zh-TW' +
-            '&viewbox=' + VIEWBOX + '&bounded=1&q=' + encodeURIComponent(q);
-  const r = await fetch(u);
-  if (!r.ok) throw new Error(r.status);
-  const j = await r.json();
-  return j[0] ? { lat: +j[0].lat, lng: +j[0].lon, label: j[0].display_name } : null;
-}
-const dist = (a, b) => haversine(a.lat, a.lng, b.lat, b.lng);
-
-async function geocodePlace(p) {
-  const dz = DISTRICT_ZH[p.cat] || '';
-  const nameZh = p.name.zh.replace(/[(（].*$/, '').split('/')[0].trim();
-  const addr = (p.addr.zh || '').replace(/^\d{3}/, '').replace(/[(（].*$/, '')
-    .replace(/B\d+-\d+/, '').replace(/\d+攤/, '').replace(/對面/, '').trim();
-
-  // 1) road + district = a reliable anchor
-  let anchor = p.road ? await nominatim('台北市' + dz + p.road) : null;
-  await sleep(CONFIG.geocodeDelay);
-  if (!anchor) {
-    const d = await nominatim('台北市' + dz);
-    await sleep(CONFIG.geocodeDelay);
-    return d ? { ...d, prec: 'district' } : null;
-  }
-  let best = { ...anchor, prec: 'road' };
-
-  // 2) full address (accepted only if it lands near the anchor)
-  if (addr) {
-    const a = await nominatim(addr);
-    await sleep(CONFIG.geocodeDelay);
-    if (a && dist(a, anchor) < 1500) best = { ...a, prec: 'address' };
-  }
-  // 3) the place itself by Chinese name (accepted only if near the anchor)
-  const n = await nominatim(nameZh + ' 台北');
-  await sleep(CONFIG.geocodeDelay);
-  if (n && dist(n, anchor) < 1500) best = { ...n, prec: 'poi' };
-  return best;
-}
-
-async function geocodeAll() {
-  const todo = places.filter(p => p.lat === null);
-  if (!todo.length) return;
-  let done = 0;
-  showGeo(done, todo.length);
-  for (const p of todo) {
-    try {
-      const g = await geocodePlace(p);
-      if (g) { Object.assign(p, g); saveGeo(p); }
-    } catch {}
-    done++;
-    showGeo(done, todo.length);
-    refreshStationUI();
-  }
-  if (ADMIN) showGeoDone(); else $('#geo').hidden = true;
-}
-
-function showGeo(a, b) {
-  const g = $('#geo');
-  g.hidden = false;
-  g.innerHTML = `${esc(t('geoProgress', { a, b }))}<div class="bar"><i style="width:${Math.round(a / b * 100)}%"></i></div>`;
-}
-function showGeoDone() {
-  const g = $('#geo');
-  const n = {}; places.forEach(p => n[p.prec || '—'] = (n[p.prec || '—'] || 0) + 1);
-  g.hidden = false;
-  g.innerHTML = `${esc(t('geoDone'))}<br>${esc(JSON.stringify(n))}<br><button type="button" id="dl">${esc(t('geoDownload'))}</button>`;
-  $('#dl').onclick = () => {
-    const out = rawList.map((r, i) => ({ ...r, lat: places[i].lat, lng: places[i].lng, prec: places[i].prec, geo_label: places[i].label }));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
-    a.download = 'places.json'; a.click();
-  };
-}
-
-/* =====================  NEAREST MRT  ===================== */
-function haversine(a, b, c, d) {
-  const R = 6371000, r = Math.PI / 180;
-  const dLat = (c - a) * r, dLng = (d - b) * r;
-  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(x));
-}
-
-async function loadStations() {
-  const located = places.filter(p => p.lat !== null);
-  let [s, w, n, e] = CONFIG.defaultBBox;
-  if (located.length) {
-    const m = 0.04;
-    s = Math.min(...located.map(p => p.lat)) - m; n = Math.max(...located.map(p => p.lat)) + m;
-    w = Math.min(...located.map(p => p.lng)) - m; e = Math.max(...located.map(p => p.lng)) + m;
-  }
-  const key = 'mrt:' + [s, w, n, e].map(x => x.toFixed(2)).join(',');
-  try {
-    const c = JSON.parse(safeGet(key) || 'null');
-    if (c && Date.now() - c.at < 7 * 864e5) { stations = c.data; stationState = 'ok'; assignNearest(); return; }
-  } catch {}
-
-  const bb = `${s},${w},${n},${e}`;
-  const q = `[out:json][timeout:25];(` +
-    `node["railway"="station"]["station"~"subway|light_rail"](${bb});` +
-    `node["railway"="station"]["network"~"MRT|捷運|捷运"](${bb});` +
-    `);out body;`;
-  for (const url of CONFIG.overpass) {
-    try {
-      const r = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'data=' + encodeURIComponent(q)
-      });
-      if (!r.ok) continue;
-      const j = await r.json();
-      const seen = new Set();
-      stations = j.elements.filter(x => x.tags && (x.tags.name || x.tags['name:en']) && !seen.has(x.id) && seen.add(x.id))
-        .map(x => ({
-          lat: x.lat, lng: x.lon,
-          zh: x.tags['name:zh-Hant'] || x.tags['name:zh'] || x.tags.name || x.tags['name:en'],
-          en: x.tags['name:en'] || x.tags['name:zh'] || x.tags.name
-        }));
-      safeSet(key, JSON.stringify({ at: Date.now(), data: stations }));
-      stationState = 'ok';
-      assignNearest();
-      return;
-    } catch {}
-  }
-  stationState = 'fail';
-  refreshStationUI();
-}
-
-function assignNearest() {
-  for (const p of places) {
-    if (p.lat === null) continue;
-    let best = null;
-    for (const st of stations) {
-      const d = haversine(p.lat, p.lng, st.lat, st.lng);
-      if (!best || d < best.dist) best = { st, dist: d };
-    }
-    p.near = best;
-  }
-  refreshStationUI();
-}
-
-function stName(st) {
-  const base = (lang === 'zh' ? st.zh : st.en) || '';
+/* =====================  MRT / RATING / LINKS  ===================== */
+function stName(n) {
+  const base = (lang === 'zh' ? n.zh : n.en) || '';
   if (lang === 'zh') return /站$/.test(base) ? base : base + I18N.zh.stationSuffix;
   return /station/i.test(base) ? base : base + I18N.en.stationSuffix;
 }
-function fmtDist(d) { return d < 1000 ? `${Math.max(10, Math.round(d / 10) * 10)} m` : `${(d / 1000).toFixed(1)} km`; }
+function fmtDist(d) { return d < 1000 ? `${d} m` : `${(d / 1000).toFixed(1)} km`; }
 function walkMin(d) { return Math.max(1, Math.round(d * CONFIG.detour / CONFIG.walkSpeed)); }
 
 function mrtHtml(p) {
-  let body;
-  if (p.lat === null) body = `<span>${esc(t('locating1'))}</span>`;
-  else if (stationState === 'loading') body = `<span>${esc(t('loading'))}</span>`;
-  else if (stationState === 'fail') body = `<span>${esc(t('stationFail'))}</span>`;
-  else if (!p.near) body = `<span>${esc(t('nostation'))}</span>`;
-  else body = `<strong>${esc(stName(p.near.st))}</strong><span>${esc(fmtDist(p.near.dist))} · ${esc(t('walk', { n: walkMin(p.near.dist) }))}</span>`;
-  return `<span class="lab">Ⓜ ${esc(t('nearest'))}</span>${body}`;
+  if (!p.near) return '';
+  return `<span class="lab">Ⓜ ${esc(t('nearest'))}</span>` +
+    `<strong>${esc(stName(p.near))}</strong>` +
+    `<span>${esc(fmtDist(p.near.dist))} · ${esc(t('walk', { n: walkMin(p.near.dist) }))}</span>`;
+}
+
+function rateHtml(p) {
+  if (p.rating === null) return '';
+  const pct = Math.round(p.rating / 5 * 100);
+  const cnt = p.reviews !== null ? ` <small>(${esc(fmtN(p.reviews))})</small>` : '';
+  return `<span class="rate" title="Google Maps"><span class="stars5" style="--p:${pct}%" aria-hidden="true">★★★★★</span> <b>${p.rating.toFixed(1)}</b>${cnt}</span>`;
+}
+
+function gmapsUrl(p) {
+  const q = encodeURIComponent(p.name.en + ' Taipei');
+  if (p.pid) return `https://www.google.com/maps/search/?api=1&query=${q}&query_place_id=${encodeURIComponent(p.pid)}`;
+  return p.lat !== null ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
+function igLink(p) {
+  if (p.ig) return `<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(p.ig)}/">@${esc(p.ig)} ↗</a>`;
+  // no confirmed account: a ready-made search that lands on the shop's Instagram if it has one
+  const nm = p.name.zh.replace(/[(（].*$/, '').split('/')[0].trim();
+  const href = 'https://www.google.com/search?q=' + encodeURIComponent('site:instagram.com ' + nm);
+  return `<a class="btn ghost" target="_blank" rel="noopener" href="${href}">${esc(t('igSearch'))} ↗</a>`;
 }
 
 /* =====================  MAP (Google My Maps iframe)  ===================== */
@@ -443,24 +304,16 @@ function focusMap(p) {
 
 /* =====================  RENDER  ===================== */
 function detailHtml(p) {
-  const approx = p.prec === 'road' || p.prec === 'district';
-  const gm = p.lat !== null
-    ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name.en + ' Taipei')}`;
   const other = p.name[lang === 'zh' ? 'en' : 'zh'];
   return `
     ${other && other !== p.name[lang] ? `<p class="addr">${esc(other)}</p>` : ''}
-    <div>
-      ${p.market ? `<span class="tag">${esc(pick(p.market))}</span>` : ''}
-      ${approx ? `<span class="tag line">${esc(t('approx'))}</span>` : ''}
-    </div>
+    ${p.market ? `<div><span class="tag">${esc(pick(p.market))}</span></div>` : ''}
     ${pick(p.note) ? `<p>${esc(pick(p.note))}</p>` : ''}
     ${pick(p.addr) ? `<p class="addr">${esc(pick(p.addr))}</p>` : ''}
     <div class="links">
-      ${p.ig ? `<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(p.ig)}/">@${esc(p.ig)} ↗</a>` : ''}
-      <a class="btn alt" target="_blank" rel="noopener" href="${gm}">${esc(t('gmaps'))} ↗</a>
-    </div>
-    ${ADMIN ? `<div class="adm">${esc(p.prec)} · ${esc(p.label)}</div>` : ''}`;
+      ${igLink(p)}
+      <a class="btn alt" target="_blank" rel="noopener" href="${gmapsUrl(p)}">${esc(t('gmaps'))} ↗</a>
+    </div>`;
 }
 
 function renderList() {
@@ -472,23 +325,13 @@ function renderList() {
         <span class="who">
           <b>${esc(p.name[lang])}</b>
           <small>${esc([catLabel(p.cat), pick(p.market)].filter(Boolean).join(' · '))}</small>
+          ${rateHtml(p)}
         </span>
-        <span class="mrt" data-mrt="${p.id}">${mrtHtml(p)}</span>
+        <span class="mrt">${mrtHtml(p)}</span>
       </button>
-      <div class="detail" data-detail="${p.id}" ${on ? '' : 'hidden'}>${on ? detailHtml(p) : ''}</div>
+      <div class="detail" ${on ? '' : 'hidden'}>${on ? detailHtml(p) : ''}</div>
     </li>`;
   }).join('');
-}
-
-function refreshStationUI() {
-  document.querySelectorAll('[data-mrt]').forEach(el => {
-    const p = places[+el.dataset.mrt];
-    if (p) el.innerHTML = mrtHtml(p);
-  });
-  if (selected !== null) {
-    const d = document.querySelector(`[data-detail="${selected}"]`);
-    if (d) d.innerHTML = detailHtml(places[selected]);
-  }
 }
 
 function select(id) {
@@ -499,8 +342,8 @@ function select(id) {
     if (on) { b.setAttribute('aria-current', 'true'); b.setAttribute('aria-expanded', 'true'); }
     else { b.removeAttribute('aria-current'); b.setAttribute('aria-expanded', 'false'); }
   });
-  document.querySelectorAll('.detail').forEach(d => {
-    const on = +d.dataset.detail === id;
+  document.querySelectorAll('.detail').forEach((d, i) => {
+    const on = i === id;
     d.hidden = !on;
     d.innerHTML = on ? detailHtml(places[id]) : '';
   });
@@ -538,16 +381,12 @@ async function init() {
   try {
     const r = await fetch(CONFIG.dataUrl, { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
-    rawList = await r.json();
-    places = rawList.map(normalize);
+    places = (await r.json()).map(normalize);
   } catch (err) {
     toast.innerHTML = t('err'); toast.classList.add('on'); return;
   }
   if (!places.length) { toast.innerHTML = esc(t('empty')); toast.classList.add('on'); return; }
-
   renderList();
-  if (places.some(p => p.lat === null)) await geocodeAll();   // only when coordinates are missing
-  loadStations();
 }
 init();
 })();
