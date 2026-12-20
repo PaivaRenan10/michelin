@@ -14,8 +14,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0636698,
+    "lng": 121.524142,
+    "prec": "google",
+    "rating": 4.2,
+    "reviews": 6532,
+    "gmaps_pid": "ChIJEfV83ESpQjQR3vn1gz8qbKY",
+    "near": {
+      "zh": "中山國小",
+      "en": "Zhongshan Elementary School",
+      "dist": 280
+    }
   },
   {
     "en": "Open Smile",
@@ -32,8 +41,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0271504,
+    "lng": 121.5671244,
+    "prec": "google",
+    "rating": 4.5,
+    "reviews": 1012,
+    "gmaps_pid": "ChIJRzED6xerQjQR848nEXAScXA",
+    "near": {
+      "zh": "象山",
+      "en": "Xiangshan",
+      "dist": 700
+    }
   },
   {
     "en": "Hsiung Chi Scallion Pancake",
@@ -53,8 +71,17 @@
       "en": "Gongguan Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0134436,
+    "lng": 121.5353398,
+    "prec": "google",
+    "rating": 4.2,
+    "reviews": 1018,
+    "gmaps_pid": "ChIJVw8E6oqpQjQRybre60oV_g4",
+    "near": {
+      "zh": "公館",
+      "en": "Gongguan",
+      "dist": 200
+    }
   },
   {
     "en": "Soft Power (Zhongshan)",
@@ -71,8 +98,17 @@
     },
     "market": null,
     "ig": "softpower.tw",
-    "lat": null,
-    "lng": null
+    "lat": 25.0642997,
+    "lng": 121.53413,
+    "prec": "google",
+    "rating": 4.1,
+    "reviews": 2498,
+    "gmaps_pid": "ChIJg5CffQqpQjQRGC-w8J-69mg",
+    "near": {
+      "zh": "行天宮",
+      "en": "Xingtian Temple",
+      "dist": 520
+    }
   },
   {
     "en": "Halal Chinese Beef Noodles (Da'an)",
@@ -89,8 +125,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0420706,
+    "lng": 121.5549566,
+    "prec": "google",
+    "rating": 4.2,
+    "reviews": 3932,
+    "gmaps_pid": "ChIJ13TOiMarQjQRGCtxcxV5rUo",
+    "near": {
+      "zh": "國父紀念館",
+      "en": "Sun Yat-Sen Memorial Hall",
+      "dist": 280
+    }
   },
   {
     "en": "Mochi Baby",
@@ -110,8 +155,17 @@
       "en": "Raohe Street Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0504875,
+    "lng": 121.5742575,
+    "prec": "google",
+    "rating": 4.7,
+    "reviews": 318,
+    "gmaps_pid": "ChIJoYkTy6OrQjQRpc_mL_Yx_wo",
+    "near": {
+      "zh": "松山",
+      "en": "Songshan",
+      "dist": 330
+    }
   },
   {
     "en": "Muji Beef Noodles",
@@ -128,8 +182,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0274987,
+    "lng": 121.563472,
+    "prec": "google",
+    "rating": 4.0,
+    "reviews": 3775,
+    "gmaps_pid": "ChIJyyPBxLSrQjQRxOYJuEShsKg",
+    "near": {
+      "zh": "台北101/世貿",
+      "en": "Taipei 101/World Trade Center",
+      "dist": 620
+    }
   },
   {
     "en": "Yi Jia Zi",
@@ -146,8 +209,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0404022,
+    "lng": 121.5021711,
+    "prec": "google",
+    "rating": 4.4,
+    "reviews": 7136,
+    "gmaps_pid": "ChIJT81rBaipQjQR6Jc9USFITI8",
+    "near": {
+      "zh": "西門",
+      "en": "Ximen",
+      "dist": 640
+    }
   },
   {
     "en": "Mai Mien Yen Tsai",
@@ -164,8 +236,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0610993,
+    "lng": 121.5097861,
+    "prec": "google",
+    "rating": 4.2,
+    "reviews": 6053,
+    "gmaps_pid": "ChIJ93f2Fz6pQjQRm_xbWngyakM",
+    "near": {
+      "zh": "大橋頭",
+      "en": "Daqiaotou",
+      "dist": 440
+    }
   },
   {
     "en": "Wang's Broth",
@@ -185,8 +266,17 @@
       "en": "Huaxi Street Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0392193,
+    "lng": 121.4986043,
+    "prec": "google",
+    "rating": 4.0,
+    "reviews": 14807,
+    "gmaps_pid": "ChIJGaiHCqmpQjQReQD8Dmqjdvk",
+    "near": {
+      "zh": "龍山寺",
+      "en": "Longshan Temple",
+      "dist": 440
+    }
   },
   {
     "en": "Unnamed Clay Oven Roll",
@@ -206,8 +296,17 @@
       "en": "Nanjichang Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0284445,
+    "lng": 121.5067334,
+    "prec": "google",
+    "rating": 3.6,
+    "reviews": 941,
+    "gmaps_pid": "ChIJ56-COrupQjQRggNd7rtSK1U",
+    "near": {
+      "zh": "小南門",
+      "en": "Xiaonanmen",
+      "dist": 900
+    }
   },
   {
     "en": "Yuan Fang Guabao",
@@ -227,8 +326,17 @@
       "en": "Huaxi Street Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0394056,
+    "lng": 121.4985841,
+    "prec": "google",
+    "rating": 4.3,
+    "reviews": 3068,
+    "gmaps_pid": "ChIJY4KDoKmpQjQR2RFjiDc6c2Y",
+    "near": {
+      "zh": "龍山寺",
+      "en": "Longshan Temple",
+      "dist": 470
+    }
   },
   {
     "en": "Wu Wang Tsai Chi",
@@ -248,8 +356,17 @@
       "en": "Nanjichang Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0287579,
+    "lng": 121.5067236,
+    "prec": "google",
+    "rating": 4.2,
+    "reviews": 1126,
+    "gmaps_pid": "ChIJadljKbupQjQRcmEIOwolJQA",
+    "near": {
+      "zh": "小南門",
+      "en": "Xiaonanmen",
+      "dist": 870
+    }
   },
   {
     "en": "Lao Shan Dong Homemade Noodles",
@@ -266,8 +383,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0435797,
+    "lng": 121.5060857,
+    "prec": "google",
+    "rating": 4.0,
+    "reviews": 6048,
+    "gmaps_pid": "ChIJsSC8HAmpQjQR7uCNzzunDRw",
+    "near": {
+      "zh": "西門",
+      "en": "Ximen",
+      "dist": 300
+    }
   },
   {
     "en": "Su Lai Chuan",
@@ -284,8 +410,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0349999,
+    "lng": 121.4976927,
+    "prec": "google",
+    "rating": 4.0,
+    "reviews": 2294,
+    "gmaps_pid": "ChIJAfyChVypQjQRByrS2ASVSts",
+    "near": {
+      "zh": "龍山寺",
+      "en": "Longshan Temple",
+      "dist": 110
+    }
   },
   {
     "en": "Da-Qiao-Tou Tube Rice Pudding",
@@ -302,8 +437,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0648975,
+    "lng": 121.5112314,
+    "prec": "google",
+    "rating": 4.3,
+    "reviews": 5497,
+    "gmaps_pid": "ChIJR8001j6pQjQRVcm-gqkBQDo",
+    "near": {
+      "zh": "大橋頭",
+      "en": "Daqiaotou",
+      "dist": 310
+    }
   },
   {
     "en": "Chung Chia Sheng Jian Bao",
@@ -323,8 +467,17 @@
       "en": "Shilin Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0894453,
+    "lng": 121.5263425,
+    "prec": "google",
+    "rating": 4.2,
+    "reviews": 1776,
+    "gmaps_pid": "ChIJT0BnUKWuQjQRQFaV0bBOpf0",
+    "near": {
+      "zh": "士林",
+      "en": "Shilin",
+      "dist": 400
+    }
   },
   {
     "en": "Yuan Huan Pien Oyster Egg Omelette",
@@ -344,8 +497,17 @@
       "en": "Ningxia Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0564052,
+    "lng": 121.515281,
+    "prec": "google",
+    "rating": 3.9,
+    "reviews": 4884,
+    "gmaps_pid": "ChIJIRS4IGupQjQRuPIWIK3F04I",
+    "near": {
+      "zh": "雙連",
+      "en": "Shuanglian",
+      "dist": 560
+    }
   },
   {
     "en": "Kou Gyu Rou",
@@ -362,8 +524,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0557099,
+    "lng": 121.5107829,
+    "prec": "google",
+    "rating": 4.7,
+    "reviews": 1018,
+    "gmaps_pid": "ChIJzxNdESWpQjQR3fTbZzBvgF4",
+    "near": {
+      "zh": "北門",
+      "en": "Beimen",
+      "dist": 720
+    }
   },
   {
     "en": "Shih Chia Big Rice Ball",
@@ -380,8 +551,17 @@
     },
     "market": null,
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.065153,
+    "lng": 121.5109816,
+    "prec": "google",
+    "rating": 4.3,
+    "reviews": 3890,
+    "gmaps_pid": "ChIJTwEC1D6pQjQRL5oArrBlO6M",
+    "near": {
+      "zh": "大橋頭",
+      "en": "Daqiaotou",
+      "dist": 350
+    }
   },
   {
     "en": "Good Friend Cold Noodles",
@@ -401,7 +581,16 @@
       "en": "Shilin Night Market"
     },
     "ig": "",
-    "lat": null,
-    "lng": null
+    "lat": 25.0890906,
+    "lng": 121.5255367,
+    "prec": "google",
+    "rating": 4.1,
+    "reviews": 1747,
+    "gmaps_pid": "ChIJa7IwrbquQjQRwbCoO1HggbA",
+    "near": {
+      "zh": "士林",
+      "en": "Shilin",
+      "dist": 470
+    }
   }
 ]
